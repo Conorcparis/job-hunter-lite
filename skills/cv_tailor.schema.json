@@ -1,0 +1,20 @@
+{"type":"object","required":["headline","profile","competencies","experience","earlier_career","tech_stack","education","certifications","languages","interests","keywords_used","not_claimable"],
+ "properties":{
+  "headline":{"type":"string"},
+  "profile":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":3},
+  "competencies":{"type":"array","items":{"type":"object","required":["label","details"],"properties":{"label":{"type":"string"},"details":{"type":"string"}}},"maxItems":6},
+  "experience":{"type":"array","items":{"type":"object","required":["position","company","dates"],"anyOf":[{"required":["bullets"]},{"required":["groups"]}],"properties":{
+     "position":{"type":"string"},"company":{"type":"string"},"location":{"type":"string"},"dates":{"type":"string"},
+     "summary":{"type":"string"},
+     "groups":{"type":"array","items":{"type":"object","required":["title","bullets"],"properties":{"title":{"type":"string"},
+        "bullets":{"type":"array","items":{"$ref":"#/$defs/bullet"}}}}},
+     "bullets":{"type":"array","items":{"$ref":"#/$defs/bullet"}}}}},
+  "earlier_career":{"type":"array","items":{"$ref":"#/$defs/bullet"}},
+  "tech_stack":{"type":"array","items":{"type":"object","required":["label","details"],"properties":{"label":{"type":"string"},"details":{"type":"string"}}}},
+  "education":{"type":"array","items":{"type":"string"}},
+  "certifications":{"type":"array","items":{"type":"string"},"maxItems":5},
+  "languages":{"type":"string"},
+  "interests":{"type":"string"},
+  "keywords_used":{"type":"array","items":{"type":"string"}},
+  "not_claimable":{"type":"array","items":{"type":"string"}}},
+ "$defs":{"bullet":{"type":"object","required":["text","evidence_quote"],"properties":{"text":{"type":"string"},"evidence_quote":{"type":"string"}}}}}

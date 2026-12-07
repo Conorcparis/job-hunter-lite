@@ -1,0 +1,3 @@
+{"type":"object","required":["titles_fr","titles_en","adjacent"],"properties":{
+ "titles_fr":{"type":"array","items":{"type":"string"}},"titles_en":{"type":"array","items":{"type":"string"}},
+ "adjacent":{"type":"array","items":{"type":"string"}}}}

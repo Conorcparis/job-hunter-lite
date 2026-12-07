@@ -1,0 +1,4 @@
+{"type":"object","required":["must_haves","nice_to_haves","years_required","languages_required","contract","remote"],
+ "properties":{"must_haves":{"type":"array","items":{"type":"string"}},"nice_to_haves":{"type":"array","items":{"type":"string"}},
+ "years_required":{"type":["number","null"]},"languages_required":{"type":"array","items":{"type":"string"}},
+ "contract":{"type":["string","null"]},"remote":{"type":"string"}}}

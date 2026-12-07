@@ -1,0 +1,41 @@
+JOB HUNTER LITE  -  free for personal use  -  Mac and Linux
+================================================================================
+
+Your best job matches, ranked against your own master CV, with the reason for each score.
+It runs on your own computer and never applies or sends anything for you.
+
+Copyright (c) 2026 HI AI Design. Free for personal, non-commercial use (app/LICENSE).
+Commercial use, sale or resale of any version needs a written licence and is subject to a 20% commission
+(app/COMMERCIAL-LICENSE.md).
+
+WHAT YOU NEED
+- macOS 13 or newer, or a recent 64-bit Linux. About 2.5 GB free while installing. Internet for the first start
+  (about 500 MB: a private Python, its packages and a browser that reads careers pages).
+- No key and no account. Choose an AI later on the Settings page (none, Ollama / LM Studio, OpenRouter, your Claude plan).
+
+INSTALL ON A MAC (no typing)
+1. Double-click the download to unpack it. A folder "job-hunter-lite" appears.
+2. In that folder, double-click "Install Job Hunter Lite.command". Terminal opens and shows every step.
+   If macOS says it is from an unidentified developer: right-click the file, choose Open, then Open.
+   If "uv" (a small free tool that installs Python) is missing, the installer offers to install it first.
+3. Job Hunter Lite opens in your browser on its Settings page.
+
+INSTALL ON LINUX
+1. Unpack the download:          tar -xzf JobHunterLite-*-mac-linux.tar.gz
+2. Run the installer:            cd job-hunter-lite && ./install.sh
+3. Job Hunter Lite opens in your browser on its Settings page.
+
+FIRST STEPS: the app shows 5 setup steps at the top. Upload your CV, approve your profile, pick your job sites,
+choose an AI (optional), then run your first search.
+
+START IT LATER
+  ~/.job-hunter-lite/start.sh       (Mac: also "Job Hunter Lite.command" on your Desktop; Linux: your app menu)
+
+UPDATE OR REPAIR: run ./install.sh from a newer download. Your CV, settings and job history are kept.
+REMOVE: delete the folder ~/.job-hunter-lite (it holds your CV and job history: copy app/cv first if you want them).
+
+On Linux, if the browser step fails, run once:   sudo ~/.job-hunter-lite/venv/bin/python -m playwright install-deps chromium
+
+Practise an interview with a real recruiter, free: https://job-fairai.com
+The full version of Job Hunter Lite (EUR 49: LinkedIn, Apec, Enrich and support): https://job-fairai.com/job-hunter-lite
+Help and questions: contact@job-fairai.com

@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "required": ["companies"],
+  "properties": {
+    "companies": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "required": ["name", "careers_url", "why"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "careers_url": {"type": "string", "minLength": 4},
+          "why": {"type": "string"}
+        }
+      }
+    }
+  }
+}

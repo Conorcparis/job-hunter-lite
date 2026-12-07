@@ -1,0 +1,3 @@
+{"type": "object", "required": ["summary", "next_steps"], "properties": {
+ "summary": {"type": "string"},
+ "next_steps": {"type": "array", "items": {"type": "string"}}}}

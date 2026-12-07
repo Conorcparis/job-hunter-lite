@@ -1,0 +1,81 @@
+JOB HUNTER LITE  -  free for personal use
+================================================================
+
+Your best job matches, ranked against your own master CV, with the reason for each score.
+Job Hunter Lite runs on your own computer. It never applies or sends anything for you.
+
+
+START IN 3 STEPS
+----------------
+1. Right-click the zip file > "Extract All..." > Extract.
+   (Double-clicking inside the zip without extracting does not work.)
+2. In the extracted folder, double-click "Start Job Hunter Lite.bat".
+   Windows may say "Windows protected your PC": click "More info", then "Run anyway".
+   This appears because the launcher is new and not code-signed.
+3. A "Job Hunter Lite setup" window opens. Click Install. It shows the 7 steps one by one with a tick when each is
+   done. The first start takes 5 to 10 minutes: leave the window open. When it is done, Job Hunter Lite opens in your
+   web browser on its Settings page.
+
+After that, use the "Job Hunter Lite" icon on your desktop or in the Start menu. Click it once: a "Starting Job
+Hunter Lite" page opens in your browser and turns into the app when it is ready.
+You can delete the extracted folder and the zip once it is installed.
+
+
+ANTIVIRUS (AVG, AVAST, NORTON...)
+--------------------------------
+Job Hunter Lite is new and not code-signed yet, so some antivirus programs check it closely the first time.
+- If your antivirus asks about python.exe or pythonw.exe in the JobHunterLite folder, allow it: that is Job Hunter
+  Lite (the official Python, signed by the Python Software Foundation).
+- The first start can take a minute or two while the antivirus checks the files. Wait for the Starting page; do
+  not click the icon again.
+- If it does not start, restart the computer and click the icon once. Still stuck? Email the two files
+  %LOCALAPPDATA%\JobHunterLite\app\.as\app.log and %TEMP%\JobHunterLite-setup-log.txt to contact@job-fairai.com
+
+
+FIRST STEPS IN THE APP
+----------------------
+The app shows 5 setup steps at the top. Follow them in order:
+1. Upload your CV (Word, PDF or text). Your master CV is made from it.
+2. Approve your profile: check what it found and press Approve.
+3. Pick your job sites: tick the sites you want searched.
+4. Choose an AI (optional): Job Hunter Lite also works with no AI at all.
+5. Run your first search, then mark jobs Applied or Skip. The free screen learns from your choices.
+
+
+WHAT YOU NEED
+-------------
+- Windows 10 or 11, 64-bit. (Mac or Linux: use the Mac and Linux download and its install.sh.)
+- About 2.5 GB of free disk space while installing (Job Hunter Lite then uses about 1 GB).
+- Internet. The first start downloads about 450 MB (the packages Job Hunter Lite uses and a browser that reads
+  careers pages). Python itself is inside this download: the official python.org Python, signed by the Python
+  Software Foundation. Later starts download nothing.
+- No key and no account. It works with no AI at all. For AI judging and CV writing you can later choose, on the
+  Settings page: a free model on this computer (Ollama or LM Studio), your own OpenRouter key, or your Claude plan.
+You do NOT need to install Python or anything else yourself.
+
+
+WHERE YOUR DATA IS
+------------------
+Everything stays in %LOCALAPPDATA%\JobHunterLite on this computer. Nothing is sent anywhere unless you switch on a
+source or an AI that sends it, or click "Send to my Postmaster" on Job Fair AI.
+
+
+REPAIR, UPDATE, REMOVE
+----------------------
+- Repair or update: Start menu > Job Hunter Lite > "Repair Job Hunter Lite" (or run a newer "Start Job Hunter Lite.bat").
+  Your CV, settings and job history are kept.
+- Remove: Start menu > Job Hunter Lite > "Uninstall Job Hunter Lite".
+
+
+MORE
+----
+- Practise an interview with a real recruiter, free: Job Fair AI, https://job-fairai.com
+- The full version of Job Hunter Lite (EUR 49: LinkedIn, Apec, Enrich and support): https://job-fairai.com/job-hunter-lite
+- Help and questions: contact@job-fairai.com
+
+
+----------------------------------------------------------------
+Job Hunter Lite is made by Job Fair AI, part of HI AI Works.
+Copyright (c) 2026 HI AI Design. Free for personal, non-commercial use (app\LICENSE).
+Commercial use, sale or resale of any version needs a written licence and is subject to a 20% commission
+(app\COMMERCIAL-LICENSE.md).

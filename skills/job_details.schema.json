@@ -1,0 +1,8 @@
+{"type":"object","required":["salary","office_location","company_tag","tech_stack","hiring_process","culture"],
+ "properties":{
+ "salary":{"type":["object","null"],"properties":{"min":{"type":["number","null"]},"max":{"type":["number","null"]},
+   "currency":{"type":["string","null"]},"period":{"type":["string","null"]}}},
+ "office_location":{"type":["string","null"]},"company_tag":{"type":["string","null"]},
+ "tech_stack":{"type":"array","items":{"type":"string"},"maxItems":8},
+ "hiring_process":{"type":"array","items":{"type":"string"},"maxItems":8},
+ "culture":{"type":"array","items":{"type":"string"},"maxItems":3}}}

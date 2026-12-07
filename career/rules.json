@@ -1,0 +1,39 @@
+{
+  "_about": "Standing rules from the master CV turned into checks on generated text. level fail = blocks export, warn = shown for you to decide. pattern = case-insensitive regex. unless_job = the rule does not apply when the job/gig text matches this. max_count = allowed occurrences. applies = which documents. Edit freely; the gate reloads this file on every check. Add your own standing rules here (for example a job title you must not use, or a client you must not name).",
+  "rules": [
+    {
+      "id": "no_inferred_attributes",
+      "level": "fail",
+      "applies": [
+        "cv",
+        "cover_letter",
+        "quote"
+      ],
+      "pattern": "permis\\s*B|driving licen[cs]e|full licen[cs]e|mari[ée]e?\\b|married|date of birth|date de naissance|n[ée]e? le\\b|\\bage[ds]?\\s*:?\\s*\\d{2}\\b|[âa]g[ée]e? de \\d{2} ans|\\d{2} years old|pr[ée]tentions? salariales?|salary expectations?",
+      "why": "No inferred personal attributes (licence, marital status, age, salary) unless you stated them",
+      "source": "Job Hunter Lite default"
+    },
+    {
+      "id": "availability_stated",
+      "level": "warn",
+      "applies": [
+        "cv",
+        "cover_letter"
+      ],
+      "pattern": "disponib(le|ilit[ée])\\s+(imm[ée]diate(ment)?|sous|d[èe]s|à partir)|available (immediately|from|within)|willing to relocate|mobilit[ée] g[ée]ographique",
+      "why": "Availability / relocation is only OK if you stated it for this application",
+      "source": "Job Hunter Lite default"
+    },
+    {
+      "id": "no_founder_example",
+      "level": "warn",
+      "applies": [
+        "cv",
+        "cover_letter"
+      ],
+      "pattern": "\bEXAMPLE-WORD-TO-AVOID\b",
+      "why": "Example rule: replace the pattern with a word or phrase you never want in your CV, and set level to fail to block export",
+      "source": "Job Hunter Lite example"
+    }
+  ]
+}

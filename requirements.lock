@@ -1,0 +1,329 @@
+aiofiles==25.1.0
+    # via crawl4ai
+aiohappyeyeballs==2.7.1
+    # via aiohttp
+aiohttp==3.14.5
+    # via
+    #   crawl4ai
+    #   unclecode-litellm
+aiosignal==1.4.0
+    # via aiohttp
+aiosqlite==0.22.1
+    # via crawl4ai
+alphashape==1.3.1
+    # via crawl4ai
+annotated-types==0.8.0
+    # via pydantic
+anyio==4.16.0
+    # via
+    #   crawl4ai
+    #   httpx
+    #   httpx2
+    #   openai
+attrs==26.1.0
+    # via
+    #   aiohttp
+    #   jsonschema
+    #   referencing
+beautifulsoup4==4.15.0
+    # via
+    #   crawl4ai
+    #   markdownify
+    #   markitdown
+brotli==1.2.1
+    # via crawl4ai
+certifi==2026.11.20
+    # via
+    #   httpcore
+    #   httpx
+    #   markitdown
+    #   requests
+cffi==2.1.1 ; platform_python_implementation != 'PyPy'
+    # via cryptography
+chardet==7.7.0
+    # via crawl4ai
+charset-normalizer==3.5.3
+    # via
+    #   markitdown
+    #   pdfminer-six
+    #   requests
+click==8.5.1
+    # via
+    #   alphashape
+    #   click-log
+    #   crawl4ai
+    #   huggingface-hub
+    #   magika
+    #   nltk
+    #   unclecode-litellm
+click-log==0.4.0
+    # via alphashape
+cloudpickle==3.1.3
+    # via joblib
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via tqdm
+coloredlogs==15.0.1 ; sys_platform == 'darwin'
+    # via onnxruntime
+crawl4ai==0.9.4
+    # via -r requirements.txt
+cryptography==50.0.2
+    # via
+    #   pdfminer-six
+    #   pyopenssl
+cssselect==1.6.0
+    # via crawl4ai
+defusedxml==0.7.1
+    # via
+    #   markitdown
+    #   nltk
+fake-useragent==2.2.0
+    # via crawl4ai
+fastuuid==0.14.0
+    # via unclecode-litellm
+filelock==4.3.2
+    # via huggingface-hub
+flatbuffers==25.12.19
+    # via onnxruntime
+frozenlist==1.8.0
+    # via
+    #   aiohttp
+    #   aiosignal
+fsspec==2026.9.0
+    # via huggingface-hub
+greenlet==3.5.6
+    # via
+    #   patchright
+    #   playwright
+h11==0.16.0
+    # via
+    #   httpcore
+    #   httpcore2
+h2==4.4.1
+    # via httpx
+hf-xet==1.8.0 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
+    # via huggingface-hub
+hpack==4.2.0
+    # via h2
+httpcore==1.0.9
+    # via httpx
+httpcore2==2.16.2 ; sys_platform != 'emscripten'
+    # via httpx2
+httpx==0.29.0
+    # via
+    #   crawl4ai
+    #   unclecode-litellm
+httpx2==2.16.2
+    # via
+    #   huggingface-hub
+    #   openai
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
+    # via httpx2
+humanfriendly==10.0 ; sys_platform == 'darwin'
+    # via coloredlogs
+huggingface-hub==2.5.0
+    # via tokenizers
+humanize==4.17.0
+    # via crawl4ai
+hyperframe==6.1.0
+    # via h2
+idna==3.20
+    # via
+    #   anyio
+    #   httpx
+    #   httpx2
+    #   requests
+    #   yarl
+importlib-metadata==10.2.0
+    # via unclecode-litellm
+jinja2==3.1.6
+    # via unclecode-litellm
+jiter==0.19.0
+    # via openai
+joblib==1.6.0
+    # via nltk
+jsonschema==4.26.0
+    # via
+    #   -r requirements.txt
+    #   unclecode-litellm
+jsonschema-specifications==2025.9.1
+    # via jsonschema
+lark==1.3.1
+    # via crawl4ai
+lazy-importer==0.1.0 ; python_full_version < '3.15'
+    # via importlib-metadata
+lxml==6.2.0
+    # via
+    #   crawl4ai
+    #   python-docx
+magika==1.0.3
+    # via markitdown
+markdown-it-py==4.3.0
+    # via rich
+markdownify==1.2.4
+    # via markitdown
+markitdown==0.1.9
+    # via -r requirements.txt
+markupsafe==3.0.4
+    # via jinja2
+mdurl==0.1.2
+    # via markdown-it-py
+multidict==7.2.1
+    # via
+    #   aiohttp
+    #   yarl
+networkx==3.7
+    # via alphashape
+nltk==3.10.4
+    # via crawl4ai
+numpy==2.5.5
+    # via
+    #   alphashape
+    #   crawl4ai
+    #   onnxruntime
+    #   rank-bm25
+    #   scipy
+    #   shapely
+    #   trimesh
+onnxruntime==1.32.0 ; sys_platform != 'darwin'
+    # via magika
+onnxruntime==1.23.2 ; sys_platform == 'darwin'
+    # via magika (every Mac: 1.23.2 is the last onnxruntime for Intel Macs and for macOS 13; 2.0.6)
+openai==3.60.0
+    # via unclecode-litellm
+packaging==26.4
+    # via
+    #   huggingface-hub
+    #   onnxruntime
+patchright==1.64.4
+    # via crawl4ai
+pdfminer-six==20260107
+    # via
+    #   markitdown
+    #   pdfplumber
+pdfplumber==0.11.11
+    # via markitdown
+pillow==13.0.0
+    # via
+    #   crawl4ai
+    #   pdfplumber
+playwright==1.65.2
+    # via
+    #   crawl4ai
+    #   playwright-stealth
+playwright-stealth==2.0.3
+    # via crawl4ai
+propcache==0.5.4
+    # via
+    #   aiohttp
+    #   yarl
+protobuf==7.36.2
+    # via onnxruntime
+psutil==7.2.2
+    # via crawl4ai
+pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+    # via cffi
+pydantic==2.14.4
+    # via
+    #   crawl4ai
+    #   openai
+    #   unclecode-litellm
+pydantic-core==2.50.5
+    # via pydantic
+pyee==14.0.0
+    # via patchright
+pygments==2.21.0
+    # via rich
+pyopenssl==26.4.0
+    # via crawl4ai
+pypdf==7.2.0
+    # via -r requirements.txt
+pypdfium2==5.15.2
+    # via pdfplumber
+python-docx==1.2.0
+    # via -r requirements.txt
+python-dotenv==1.2.4
+    # via
+    #   crawl4ai
+    #   unclecode-litellm
+pyyaml==6.0.4
+    # via
+    #   crawl4ai
+    #   huggingface-hub
+rank-bm25==0.2.2
+    # via crawl4ai
+referencing==0.37.0
+    # via
+    #   jsonschema
+    #   jsonschema-specifications
+regex==2026.11.25
+    # via
+    #   nltk
+    #   tiktoken
+requests==2.34.2
+    # via
+    #   -r requirements.txt
+    #   crawl4ai
+    #   markitdown
+    #   tiktoken
+rich==15.0.0
+    # via crawl4ai
+rpds-py==2026.9.1
+    # via
+    #   jsonschema
+    #   referencing
+rtree==1.4.1
+    # via alphashape
+scipy==1.18.1
+    # via alphashape
+shapely==2.2.0
+    # via
+    #   alphashape
+    #   crawl4ai
+sniffio==1.3.1
+    # via openai
+snowballstemmer==2.2.0
+    # via crawl4ai
+soupsieve==4.1.3
+    # via beautifulsoup4
+tiktoken==0.14.0
+    # via unclecode-litellm
+tokenizers==0.23.3
+    # via unclecode-litellm
+tqdm==4.70.1
+    # via
+    #   huggingface-hub
+    #   nltk
+trimesh==5.2.2
+    # via alphashape
+truststore==0.10.5 ; sys_platform != 'emscripten'
+    # via
+    #   httpcore2
+    #   httpx2
+typing-extensions==4.16.0
+    # via
+    #   aiohttp
+    #   aiosignal
+    #   anyio
+    #   beautifulsoup4
+    #   httpx2
+    #   huggingface-hub
+    #   openai
+    #   pydantic
+    #   pydantic-core
+    #   pyee
+    #   pyopenssl
+    #   python-docx
+    #   referencing
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via pydantic
+unclecode-litellm==1.81.13
+    # via crawl4ai
+urllib3==2.8.0
+    # via requests
+xxhash==3.8.2
+    # via crawl4ai
+yarl==1.25.1
+    # via aiohttp
+zipp==4.1.2
+    # via importlib-metadata

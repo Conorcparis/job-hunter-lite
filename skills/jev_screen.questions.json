@@ -1,0 +1,5 @@
+{"skills_fit":{"type":"noul","instructions":"Does the candidate's skill set cover the main requirements of the job posting?"},
+ "seniority_fit":{"type":"noul","instructions":"Is the seniority and years of experience asked by the job posting a match for this candidate?"},
+ "domain_fit":{"type":"noul","instructions":"Is the job posting in an industry or domain this candidate has worked in or targets?"},
+ "wrong_function":{"type":"noul","instructions":"Is the job posting for a different function than the candidate's target roles?"},
+ "already_applied":{"type":"noul","instructions":"Does this posting materially duplicate a role in APPLIED OR SKIPPED JOB HISTORY? Score high only when it is the same company and substantially the same role; do not treat merely similar roles as duplicates."}}

@@ -1,0 +1,19 @@
+{
+ "_note": "Your facts sheet for Jev. Everything here should be copied from your master CV (name the source) or be a criterion you state yourself. Jev only sees what is in this file plus the roles and dates computed from your master CV.",
+ "domains": {
+  "example_domain": [
+   "keyword one",
+   "keyword two"
+  ]
+ },
+ "criteria": {
+  "wanted_industries": [],
+  "avoided_industries": [],
+  "level_floor": "",
+  "below_level": [],
+  "source": "your own criteria",
+  "home_area": ""
+ },
+ "proven": [],
+ "not_evidenced": []
+}

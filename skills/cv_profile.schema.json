@@ -1,0 +1,9 @@
+{"type":"object","required":["target_roles","years_experience","skills","languages","locations","summary"],
+ "properties":{
+  "target_roles":{"type":"array","items":{"type":"string"}},
+  "seniority":{"type":"string"},
+  "years_experience":{"type":"number"},
+  "skills":{"type":"array","items":{"type":"object","required":["name"],"properties":{"name":{"type":"string"},"years":{"type":["number","null"]}}}},
+  "languages":{"type":"array","items":{"type":"object","required":["language","level"],"properties":{"language":{"type":"string"},"level":{"type":"string"}}}},
+  "locations":{"type":"array","items":{"type":"string"}},
+  "summary":{"type":"string"}}}

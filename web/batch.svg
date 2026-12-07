@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="batGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <filter id="subtleGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1D4ED8" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <!-- Background Badge / Squircle -->
+  <rect width="100" height="100" rx="24" fill="#EFF6FF"/>
+  <rect x="1.5" y="1.5" width="97" height="97" rx="22.5" stroke="#BFDBFE" stroke-width="2"/>
+  
+  <!-- Cool Sleek Geometric Bat Emblem with Radar / Multi-tab Beam aesthetic -->
+  <!-- Central sleek bat wings -->
+  <path d="M 50 24 
+           C 53 29, 56 31, 63 27 
+           C 71 23, 82 22, 90 28 
+           C 87 36, 81 44, 76 48 
+           C 81 53, 83 60, 80 68 
+           C 73 64, 66 59, 61 63 
+           C 56 67, 52 74, 50 78 
+           C 48 74, 44 67, 39 63 
+           C 34 59, 27 64, 20 68 
+           C 17 60, 19 53, 24 48 
+           C 19 44, 13 36, 10 28 
+           C 18 22, 29 23, 37 27 
+           C 44 31, 47 29, 50 24 Z" 
+        fill="url(#batGrad)" 
+        filter="url(#subtleGlow)"/>
+
+  <!-- Bat ears / head detail -->
+  <path d="M 45 32 L 47 21 L 50 26 L 53 21 L 55 32 Z" fill="#1E40AF"/>
+
+  <!-- Energetic accent elements: mini speed tabs / batch layers inside wings -->
+  <path d="M 64 37 C 70 34, 77 34, 82 38 C 79 43, 75 48, 71 50 C 70 44, 67 40, 64 37 Z" fill="#60A5FA" opacity="0.8"/>
+  <path d="M 36 37 C 30 34, 23 34, 18 38 C 21 43, 25 48, 29 50 C 30 44, 33 40, 36 37 Z" fill="#60A5FA" opacity="0.8"/>
+
+  <!-- Radar / Multi-tab speed spark -->
+  <circle cx="50" cy="46" r="3.5" fill="#FFFFFF"/>
+</svg>

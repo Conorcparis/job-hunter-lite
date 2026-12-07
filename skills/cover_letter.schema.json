@@ -1,0 +1,4 @@
+{"type":"object","required":["subject","salutation","paragraphs","closing","evidence_quotes"],
+ "properties":{"subject":{"type":"string"},"salutation":{"type":"string"},
+  "paragraphs":{"type":"array","items":{"type":"string"},"minItems":2,"maxItems":5},
+  "closing":{"type":"string"},"evidence_quotes":{"type":"array","items":{"type":"string"}}}}

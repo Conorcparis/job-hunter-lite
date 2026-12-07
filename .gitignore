@@ -1,0 +1,21 @@
+# your data: never commit
+.as/
+.env
+cv/
+digests/
+outputs/
+inbox/*
+!inbox/.gitkeep
+profile_draft.json
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.bak*
+
+# release builds (published on GitHub Releases, never committed)
+dist/
+vendor/

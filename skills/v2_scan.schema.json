@@ -1,0 +1,16 @@
+{"type":"object","required":["company","role_title","core_needs","secondary_requirements","headline_metric","sub_scores","domain_gap","inferred_pressures","needs_data"],
+ "properties":{
+  "company":{"type":"string"},"role_title":{"type":"string"},
+  "core_needs":{"type":"array","minItems":1,"maxItems":3,"items":{"type":"object","required":["rank","need","jd_keywords","evidence","best_strength"],"properties":{
+    "rank":{"type":"integer"},"need":{"type":"string"},"jd_keywords":{"type":"array","items":{"type":"string"}},
+    "evidence":{"type":"array","items":{"type":"object","required":["fact","source","strength"],"properties":{"fact":{"type":"string"},"source":{"type":"string"},"strength":{"enum":["DIRECT","ADJACENT","TRANSFERABLE"]}}}},
+    "best_strength":{"enum":["DIRECT","ADJACENT","TRANSFERABLE","NONE"]}}}},
+  "secondary_requirements":{"type":"array","items":{"type":"object","required":["requirement","jd_keywords","met","evidence"],"properties":{
+    "requirement":{"type":"string"},"jd_keywords":{"type":"array","items":{"type":"string"}},"met":{"enum":["YES","PARTLY","NO"]},"evidence":{"type":"string"}}}},
+  "headline_metric":{"type":"object","required":["metric","in_master_cv","value"],"properties":{"metric":{"type":"string"},"in_master_cv":{"type":"boolean"},"value":{"type":"string"}}},
+  "sub_scores":{"type":"object","required":["domain_depth","hard_requirements","seniority","metrics","language_match"],"properties":{
+    "domain_depth":{"type":"number","minimum":0,"maximum":100},"hard_requirements":{"type":"number","minimum":0,"maximum":100},"seniority":{"type":"number","minimum":0,"maximum":100},
+    "metrics":{"type":"number","minimum":0,"maximum":100},"language_match":{"type":"number","minimum":0,"maximum":100}}},
+  "domain_gap":{"type":"object","required":["rating","reason"],"properties":{"rating":{"enum":["HIGH","MEDIUM","LOW"]},"reason":{"type":"string"}}},
+  "inferred_pressures":{"type":"array","items":{"type":"string"}},
+  "needs_data":{"type":"array","items":{"type":"string"}}}}

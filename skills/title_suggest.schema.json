@@ -1,0 +1,3 @@
+{"type": "object", "required": ["add", "drop"], "properties": {
+ "add": {"type": "array", "items": {"type": "object", "required": ["title", "why"], "properties": {"title": {"type": "string"}, "why": {"type": "string"}}}},
+ "drop": {"type": "array", "items": {"type": "object", "required": ["title", "why"], "properties": {"title": {"type": "string"}, "why": {"type": "string"}}}}}}

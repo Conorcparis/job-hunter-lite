@@ -1,0 +1,4 @@
+{"type":"object","required":["intro_hook","tips"],"properties":{
+ "intro_hook":{"type":"string"},
+ "tips":{"type":"array","maxItems":6,"items":{"type":"object","required":["requirement","tip"],
+   "properties":{"requirement":{"type":"string"},"tip":{"type":"string"}}}}}}

@@ -1,0 +1,6 @@
+requests>=2.31
+jsonschema>=4.20
+python-docx>=1.1        # Word CVs, cover letters, reports; reading .docx CVs
+pypdf>=5.0              # reading PDF CVs
+markitdown[pdf]         # cleaner markdown from PDFs
+crawl4ai==0.9.4         # built-in browser for careers pages (Apache-2.0); run `crawl4ai-setup` once after install

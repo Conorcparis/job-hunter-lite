@@ -1,0 +1,3 @@
+{"type":"object","required":["jobs"],"properties":{"jobs":{"type":"array","items":{"type":"object","required":["title"],
+ "properties":{"title":{"type":"string"},"company":{"type":["string","null"]},"location":{"type":["string","null"]},
+ "url":{"type":["string","null"]},"contract":{"type":["string","null"]},"snippet":{"type":["string","null"]}}}}}}

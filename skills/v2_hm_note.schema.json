@@ -1,0 +1,1 @@
+{"type":"object","required":["manager_search","note","needs_data"],"properties":{"manager_search":{"type":"object","required":["likely_title","search_hints"],"properties":{"likely_title":{"type":"string"},"search_hints":{"type":"array","items":{"type":"string"}}}},"note":{"type":"string"},"needs_data":{"type":"array","items":{"type":"string"}}}}

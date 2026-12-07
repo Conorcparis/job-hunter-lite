@@ -1,0 +1,7 @@
+{"type":"object","required":["title","understanding","diagnostic","proof_points","phases","assumptions","next_step"],
+ "properties":{"title":{"type":"string"},"understanding":{"type":"string"},
+  "diagnostic":{"type":"array","items":{"type":"object","required":["pain","impact","approach","basis"],"properties":{
+    "pain":{"type":"string"},"impact":{"type":"string"},"approach":{"type":"string"},"basis":{"type":"string","enum":["stated","inferred"]}}}},
+  "proof_points":{"type":"array","items":{"type":"object","required":["text","evidence_quote"],"properties":{"text":{"type":"string"},"evidence_quote":{"type":"string"}}}},
+  "phases":{"type":"array","items":{"type":"object","required":["name","deliverable","days"],"properties":{"name":{"type":"string"},"deliverable":{"type":"string"},"days":{"type":"number","minimum":0.5,"maximum":200}}}},
+  "assumptions":{"type":"array","items":{"type":"string"}},"next_step":{"type":"string"}}}

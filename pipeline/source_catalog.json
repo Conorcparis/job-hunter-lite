@@ -1,0 +1,49 @@
+{
+ "_about": "Where Job Hunter Lite can look, per country. kind: built_in = read automatically, no key; needs_key = read automatically once you add a free key; link = no route Lite is allowed or able to read: shown as a link to check by hand. Only add a built_in or needs_key source when its adapter exists in pipeline/sources.py or pipeline/remote_boards.py. To add a country: add an entry under countries. Nothing else changes. search (link sources only, Lite 2.0.1): the board's search address for your first target role ({q}, {q_slug}) and city ({city}, {city_slug}); when you tick the board, Lite tries that page once with the built-in browser, obeying robots.txt, and searches it daily only if it can read it.",
+ "adzuna_countries": ["at", "au", "be", "br", "ca", "ch", "de", "es", "fr", "gb", "in", "it", "mx", "nl", "nz", "pl", "sg", "us", "za"],
+ "everywhere": [
+  {"id": "adzuna", "label": "Adzuna", "kind": "needs_key", "signup": "https://developer.adzuna.com/signup",
+   "note": "A job search service covering many countries. Free key: sign up, create an app, paste the app id and key. The country is checked by check-sources."},
+  {"id": "remote", "label": "Remote job boards (Himalayas, Remotive, Remote OK, Working Nomads, We Work Remotely, Jobspresso)", "kind": "built_in",
+   "when": "remote", "note": "Public feeds. Suggested when you are open to remote work."}
+ ],
+ "countries": {
+  "fr": {"label": "France", "sources": [
+   {"id": "francetravail", "label": "France Travail (official service)", "kind": "needs_key", "signup": "https://francetravail.io/",
+    "note": "Create an app on francetravail.io and subscribe it to 'Offres d'emploi v2'. Many Apec and partner offers come through it."},
+   {"id": "wttj", "label": "Welcome to the Jungle", "kind": "built_in", "flag": "Read through the public search its own website uses, not an official service. Off unless you switch it on.",
+    "note": "Start-ups and scale-ups, strong for tech, marketing and sales."},
+   {"id": "apec", "label": "Apec (managers)", "kind": "link", "url": "https://www.apec.fr/", "search": "https://www.apec.fr/candidat/recherche-emploi.html/emploi?motsCles={q}"},
+   {"id": "hellowork", "label": "HelloWork", "kind": "link", "url": "https://www.hellowork.com/", "search": "https://www.hellowork.com/fr-fr/emploi/recherche.html?k={q}&l={city}"}
+  ]},
+  "gb": {"label": "United Kingdom", "sources": [
+   {"id": "findajob", "label": "Find a job (GOV.UK)", "kind": "link", "url": "https://findajob.dwp.gov.uk/", "search": "https://findajob.dwp.gov.uk/search?q={q}&w={city}"},
+   {"id": "reed", "label": "Reed", "kind": "link", "url": "https://www.reed.co.uk/", "search": "https://www.reed.co.uk/jobs/{q_slug}-jobs-in-{city_slug}"}
+  ]},
+  "ie": {"label": "Ireland", "sources": [
+   {"id": "irishjobs", "label": "IrishJobs.ie", "kind": "link", "url": "https://www.irishjobs.ie/", "search": "https://www.irishjobs.ie/jobs/{q_slug}/in-{city_slug}"}
+  ]},
+  "de": {"label": "Germany", "sources": [
+   {"id": "arbeitsagentur", "label": "Bundesagentur für Arbeit, Jobsuche", "kind": "link", "url": "https://www.arbeitsagentur.de/jobsuche/", "search": "https://www.arbeitsagentur.de/jobsuche/suche?was={q}&wo={city}"},
+   {"id": "stepstone", "label": "StepStone", "kind": "link", "url": "https://www.stepstone.de/", "search": "https://www.stepstone.de/jobs/{q_slug}/in-{city_slug}"}
+  ]},
+  "ch": {"label": "Switzerland", "sources": [
+   {"id": "jobroom", "label": "Job-Room (official, work.swiss)", "kind": "link", "url": "https://www.job-room.ch/", "search": "https://www.job-room.ch/job-search?query={q}"}
+  ]},
+  "be": {"label": "Belgium", "sources": [
+   {"id": "vdab", "label": "VDAB", "kind": "link", "url": "https://www.vdab.be/"},
+   {"id": "forem", "label": "Le Forem", "kind": "link", "url": "https://www.leforem.be/"},
+   {"id": "actiris", "label": "Actiris", "kind": "link", "url": "https://www.actiris.brussels/"}
+  ]},
+  "nl": {"label": "Netherlands", "sources": [
+   {"id": "werk", "label": "werk.nl (UWV)", "kind": "link", "url": "https://www.werk.nl/"}
+  ]},
+  "us": {"label": "United States", "sources": [
+   {"id": "usajobs", "label": "USAJOBS (federal jobs)", "kind": "link", "url": "https://www.usajobs.gov/", "search": "https://www.usajobs.gov/search/results/?k={q}&l={city}"}
+  ]}
+ },
+ "always_links": [
+  {"id": "linkedin", "label": "LinkedIn Jobs", "kind": "link", "url": "https://www.linkedin.com/jobs/",
+   "note": "Lite never scrapes LinkedIn. Check it by hand; paste good ads into the Build tab."}
+ ]
+}

@@ -1,0 +1,5 @@
+{"type":"object","required":["client","sector","objective","deliverables","duration_text","start_text","stated_rate_text","budget_text","location","language"],
+ "properties":{"client":{"type":["string","null"]},"sector":{"type":["string","null"]},"objective":{"type":"string"},
+  "deliverables":{"type":"array","items":{"type":"string"}},"duration_text":{"type":["string","null"]},"start_text":{"type":["string","null"]},
+  "stated_rate_text":{"type":["string","null"]},"budget_text":{"type":["string","null"]},"location":{"type":["string","null"]},
+  "language":{"type":"string","enum":["en","fr"]}}}

@@ -1,0 +1,6 @@
+{"type":"object","required":["glance","ats","score","replaceable","gaps"],"properties":{
+ "glance":{"type":"object","required":["one_line","core_need_answered","reason","keep_reading"],"properties":{"one_line":{"type":"string"},"core_need_answered":{"enum":["PASS","FAIL"]},"reason":{"type":"string"},"keep_reading":{"enum":["YES","NO"]}}},
+ "ats":{"type":"object","required":["terms","coverage_pct","format_risks"],"properties":{"terms":{"type":"array","items":{"type":"object","required":["term","status","found_as"],"properties":{"term":{"type":"string"},"status":{"enum":["FOUND","MISSING"]},"found_as":{"type":"string"}}}},"coverage_pct":{"type":"number"},"format_risks":{"type":"array","items":{"type":"string"}}}},
+ "score":{"type":"object","required":["total","hard_requirements","domain_depth","experience","metrics","language_match","reasons"],"properties":{"total":{"type":"number"},"hard_requirements":{"type":"number"},"domain_depth":{"type":"number"},"experience":{"type":"number"},"metrics":{"type":"number"},"language_match":{"type":"number"},"reasons":{"type":"object"}}},
+ "replaceable":{"type":"array","items":{"type":"string"}},
+ "gaps":{"type":"array","maxItems":5,"items":{"type":"object","required":["gap","where","type"],"properties":{"gap":{"type":"string"},"where":{"type":"string"},"type":{"enum":["FIXABLE IN CV","NEEDS CANDIDATE"]}}}}}}
