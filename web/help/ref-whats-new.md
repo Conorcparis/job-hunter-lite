@@ -1,11 +1,17 @@
 ---
 id: ref-whats-new
-title: What's new in 2.0 to 2.0.7
+title: What's new in 2.0 to 2.0.8
 shelf: ref
 order: 20
-summary: 2.0.7: a Starting page at once, one copy running, Python included and signed. 2.0.6: installs on Intel Macs and macOS 13 too. 2.0.5: clear CV file names; Job Detail shows the job you opened. 2.0.4: your CV is written at once, then an AI recruiter review. 2.0.3: Create my CV on every job. 2.0.2: Choose your AI, step by step; several CVs; the best-results card; costs in your currency. 2.0.1: Job sites and setup steps.
-keywords: what's new, new, 2.0, 2.0.1, 2.0.2, 2.0.3, 2.0.4, 2.0.5, 2.0.6, 2.0.7, version, changes, release notes, update, nouveautes
+summary: 2.0.8: the name is Job Hunter Lite everywhere, and how to create your Job Fair AI profile from it. 2.0.7: a Starting page at once, one copy running, Python included and signed. 2.0.6: installs on Intel Macs and macOS 13 too. 2.0.5: clear CV file names; Job Detail shows the job you opened. 2.0.4: your CV is written at once, then an AI recruiter review. 2.0.3: Create my CV on every job. 2.0.2: Choose your AI, step by step; several CVs; the best-results card; costs in your currency. 2.0.1: Job sites and setup steps.
+keywords: what's new, new, 2.0, 2.0.1, 2.0.2, 2.0.3, 2.0.4, 2.0.5, 2.0.6, 2.0.7, 2.0.8, version, changes, release notes, update, nouveautes
 ---
+## 2.0.8
+
+- **One name everywhere: Job Hunter Lite**, by Job Fair AI. The app, its READ ME files, the help pages and the AI skills all use it, and the paid product is called the full version.
+- **Create your Job Fair AI profile from Job Hunter Lite**: Settings > Job Fair AI > Create my Job Fair profile. Then use *Sign up with Job Hunter Lite* on job-fairai.com to sign in to Job Fair AI as well. Nothing is sent from Job Hunter Lite on its own.
+- The official download page is job-fairai.com/job-hunter-lite.
+
 ## 2.0.7
 
 - **Never silent**: when you click the Job Hunter Lite icon, a *Starting Job Hunter Lite* page opens in your browser at once and turns into the app when it is ready. Please keep it open and do not click the icon again.
