@@ -2,6 +2,8 @@
 
 **Free download: [job-fairai.com/job-hunter-lite](https://job-fairai.com/job-hunter-lite)** (Windows, Mac and Linux)
 
+**Watch the video: [Job Hunter Lite on YouTube](https://www.youtube.com/watch?v=5ZC7AWcLv9Y)**
+
 A free job hunter for personal use that runs on your own computer. It finds jobs, scores every one against your master CV with
 reasons you can check, tracks your applications, and writes tailored CVs and cover letters. It has its own window and an MCP
 connector, so your own AI (Claude Desktop or a local model) can work with the same jobs.
