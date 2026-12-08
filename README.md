@@ -209,11 +209,36 @@ You deal with TypeSafe's and OpenRouter's terms directly when you use your own k
   sandbox**, paste its address and a connect code made in that sandbox. Lite then sends there, says so on every send, and
   forgets the code when you switch back to live, so test and live never mix.
 
-## Use it from Claude Desktop
+## Use it from your AI app (MCP)
 
-`daily_jobs_mcp.py` is a stdio MCP server (name `job-hunter-lite`) with `list_jobs`, `get_job`, `get_master_cv` and
-`save_document`. Add it to Claude Desktop's MCP servers with the command `python <path>/daily_jobs_mcp.py`. Job ad text is
-always marked as untrusted data.
+`daily_jobs_mcp.py` is a local stdio MCP server named `job-hunter-lite`. Claude Desktop, Claude Code, Cursor, LM Studio or
+any MCP client on the same computer can read the jobs Lite found and scored, read your master CV, and save tailored CVs and
+cover letters back to the job, checked by the same gate as the app. Your AI writes on your own plan or model.
+
+**Connect:** in Lite, **Settings > Connect your AI app > Connect**, then restart the AI app. Or add it by hand:
+
+```json
+{ "mcpServers": { "job-hunter-lite": { "command": "python", "args": ["/path/to/job-hunter-lite/daily_jobs_mcp.py"] } } }
+```
+
+| Tool | What it does | Access |
+| --- | --- | --- |
+| `list_jobs` | Today's picks, backlog and tracked jobs, best score first; filter by status or text | Read |
+| `get_job` | One job: the ad (marked untrusted), must-haves, each requirement against your CV with quotes | Read |
+| `get_master_cv` | Your master CV: the only source of facts, plus your standing rules | Read |
+| `get_writing_rules` | The rules Lite writes by, for a CV, cover letter, pitch or judge | Read |
+| `save_document` | Checks a CV, letter or pitch, saves it on the job and renders the Word file | Write (local) |
+
+Plus three prompts: `write_cv`, `write_cover_letter`, `write_pitch`.
+
+The server does not search or score: run Lite's search first. It runs on your computer and opens no port. Its one
+outbound call is Jev checking a saved document, only with your OpenRouter key. Saving never marks a job Applied unless
+you turned that on.
+
+Try: "Show me today's best jobs in Job Hunter Lite and explain the top three scores with the quotes from my CV", or
+"Write a cover letter for the Example SaaS job and save it."
+
+Full reference, with parameters, return values, examples and privacy details: **[docs/MCP.md](docs/MCP.md)**.
 
 ## Tests
 
