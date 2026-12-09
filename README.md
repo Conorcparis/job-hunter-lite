@@ -4,7 +4,7 @@
 
 **Watch the video: [Job Hunter Lite on YouTube](https://www.youtube.com/watch?v=5ZC7AWcLv9Y)**
 
-A free job hunter for personal use that runs on your own computer. It finds jobs, scores every one against your master CV with
+A free, open-source job hunter that runs on your own computer. It finds jobs, scores every one against your master CV with
 reasons you can check, tracks your applications, and writes tailored CVs and cover letters. It has its own window and an MCP
 connector, so your own AI (Claude Desktop or a local model) can work with the same jobs.
 
@@ -287,12 +287,12 @@ python tests/test_jobfair.py
 ## Licence
 
 Job Hunter Lite is a Job Fair AI product. Job Fair AI is by HI AI Design, Paris, part of HI AI Works.
-Copyright (c) 2026 HI AI Design.
+Copyright (c) 2026 Conor Corcoran (HI AI Design).
 
-Job Hunter Lite is **free for personal, non-commercial use** under the PolyForm Noncommercial License 1.0.0 (`LICENSE`).
-The source is public so you can read, check and change it for yourself; it is source-available, not open source.
+Job Hunter Lite is **open source under the Apache License 2.0** (`LICENSE`): free to use, change and share, for
+yourself or for your business. If you share it or a changed version, keep `LICENSE` and `NOTICE` with it.
 
-**Commercial use, sale or resale of any version needs a written commercial licence, and any resale is subject to a 20%
-commission on the gross revenue of every version resold.** See `COMMERCIAL-LICENSE.md`.
+The licence covers the code, not the names: "Job Hunter Lite", "Job Fair AI" and their logos are not licensed. Give
+your own version its own name. See `TRADEMARKS.md`.
 
 Components and services Lite uses keep their own licences and terms: see `THIRD-PARTY-NOTICES.md`.

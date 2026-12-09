@@ -2,7 +2,7 @@
 Create my CV = one writer call (no fit check, no questions, no loop); AI recruiter review = one call, kept on the CV;
 Fix these gaps = one rewrite + a fresh review, a new version (the old one kept). Page count is an estimate (no hidden Word).
 All AI is faked. Run: python tests/test_cv_quick.py
-Copyright (c) 2026 HI AI Design. Personal, non-commercial use: see LICENSE."""
+Copyright (c) 2026 Conor Corcoran (HI AI Design). Apache License 2.0: see LICENSE."""
 import os, shutil, sys, tempfile
 from pathlib import Path
 

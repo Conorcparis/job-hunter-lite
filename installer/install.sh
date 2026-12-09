@@ -4,13 +4,13 @@
 # every re-run (app/.as, app/.env, app/cv, app/outputs, app/digests, app/inbox), then opens the app in your browser.
 # Python comes from uv (https://docs.astral.sh/uv), not from the system. Nothing needs administrator rights, except
 # optional browser libraries on some Linux distributions (step 5 says so).
-# Copyright (c) 2026 HI AI Design. Personal, non-commercial use: see app/LICENSE.
+# Copyright (c) 2026 Conor Corcoran (HI AI Design). Apache License 2.0: see app/LICENSE.
 set -euo pipefail
 SRC="$(cd "$(dirname "$0")" && pwd)"
 JH="${JOBHUNTER_LITE_HOME:-$HOME/.job-hunter-lite}"
 APP="$JH/app"; VENV="$JH/venv"; PY="$VENV/bin/python"
 CODE_DIRS="asx career pipeline workflows skills skills-for-your-ai web examples docs"
-CODE_FILES="launch.pyw daily_jobs_mcp.py product.json requirements.lock requirements.txt LICENSE COMMERCIAL-LICENSE.md THIRD-PARTY-NOTICES.md README.md"
+CODE_FILES="launch.pyw daily_jobs_mcp.py product.json requirements.lock requirements.txt LICENSE NOTICE TRADEMARKS.md THIRD-PARTY-NOTICES.md README.md"
 ok()   { printf '  \033[32m[ok]\033[0m %s\n' "$1"; }
 step() { printf '\n%s\n' "$1"; }
 fail() { printf '\n  \033[31m[!!] %s\033[0m\n       %s\n' "$1" "$2" >&2; exit 1; }

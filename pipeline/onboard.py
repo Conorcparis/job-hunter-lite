@@ -9,7 +9,7 @@
                    or if the AI fails: read from the CV by plain rules (rules_profile). Either way it is a DRAFT the
                    person checks and corrects before approve().
 Nothing here sends anything anywhere except the AI call the person chose in Settings.
-Copyright (c) 2026 HI AI Design. Personal, non-commercial use: see LICENSE."""
+Copyright (c) 2026 Conor Corcoran (HI AI Design). Apache License 2.0: see LICENSE."""
 import base64, json, re
 from datetime import date
 from pathlib import Path

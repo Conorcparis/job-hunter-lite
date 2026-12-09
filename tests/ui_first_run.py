@@ -9,7 +9,7 @@ Run my first search button on the empty Daily job search.
   python tests/ui_first_run.py                       fictional CV (made here, Word .docx); used before every release
   python tests/ui_first_run.py --cv my_cv.pdf --root <empty folder> --keep
                                                      your own CV, in a data folder you choose (nothing leaves it)
-Copyright (c) 2026 HI AI Design. Personal, non-commercial use: see LICENSE."""
+Copyright (c) 2026 Conor Corcoran (HI AI Design). Apache License 2.0: see LICENSE."""
 import argparse, http.server, json, os, shutil, socket, subprocess, sys, tempfile, threading, time, urllib.request
 from pathlib import Path
 

@@ -338,5 +338,5 @@ The app's own tests cover the same code: `python tests/test_lite2.py` and `pytho
 
 ## Licence and contact
 
-PolyForm Noncommercial 1.0.0 (see `LICENSE`); commercial use under `COMMERCIAL-LICENSE.md`. Made by
+Apache License 2.0 (see `LICENSE` and `NOTICE`); names and logos: `TRADEMARKS.md`. Made by
 [Job Fair AI](https://job-fairai.com/). Contact: contact@job-fairai.com.

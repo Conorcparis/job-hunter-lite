@@ -1,6 +1,6 @@
 @echo off
 rem Job Hunter Lite for Windows: opens the setup window (checks this computer, installs what is missing the first time, then opens the app).
-rem Copyright (c) 2026 HI AI Design. Personal, non-commercial use: see app\LICENSE.
+rem Copyright (c) 2026 Conor Corcoran (HI AI Design). Apache License 2.0: see app\LICENSE.
 setlocal
 cd /d "%~dp0"
 if not exist "%~dp0setup\wizard.ps1" goto notextracted

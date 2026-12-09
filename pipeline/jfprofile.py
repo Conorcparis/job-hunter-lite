@@ -6,7 +6,7 @@ The person ticks what goes in. Ticked by default: name/email/city/LinkedIn, summ
 skills, languages, where they search, the master CV. Offered but not ticked: the latest CV for each job, tracked jobs.
 Never: AI keys, passwords, notes, attachments, cover letters, AI costs, skipped jobs, search history.
 Format (versioned, for the Job Fair side): {"format": "job-hunter-lite/profile", "version": 1, "made", "app", "items", ...}.
-Copyright (c) 2026 HI AI Design. Personal, non-commercial use: see LICENSE."""
+Copyright (c) 2026 Conor Corcoran (HI AI Design). Apache License 2.0: see LICENSE."""
 from __future__ import annotations
 
 import json, re

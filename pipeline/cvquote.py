@@ -2,7 +2,7 @@
 Used when the AI judge is off (Settings) or there is no AI. Each quote is a line copied from the matching CV text, so
 it can always be found in your CV; the words in brackets are the ad's words it shares. It shows overlap, not proof that
 you meet a requirement: the AI judge does that.
-Copyright (c) 2026 HI AI Design. Personal, non-commercial use: see LICENSE."""
+Copyright (c) 2026 Conor Corcoran (HI AI Design). Apache License 2.0: see LICENSE."""
 import re
 from .localscreen import toks
 

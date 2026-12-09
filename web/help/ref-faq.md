@@ -8,7 +8,7 @@ keywords: faq, questions, free, cost, price, linkedin, apply for me, enrich, job
 ---
 ## Is it free?
 
-Yes, for personal use. With no AI it costs nothing. A model on your computer is free too. OpenRouter is paid per use with your own key, and your Claude plan is your own subscription. Commercial use or resale needs a licence.
+Yes. With no AI it costs nothing. A model on your computer is free too. OpenRouter is paid per use with your own key, and your Claude plan is your own subscription. It is open source under the Apache License 2.0, so businesses may use it too; the names and logos are not licensed.
 
 ## Do I need an AI?
 

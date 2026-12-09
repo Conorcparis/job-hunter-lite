@@ -26,7 +26,7 @@ $PyZipSha = "0EB85C2DFCCCCF1B17352DE4C397F69194035B7D37149EACC16F1147D93DE3B8"
 $MarkerFile = Join-Path $JH "installed.json"
 $Log = Join-Path $env:TEMP "JobHunterLite-setup-log.txt"
 $CODE_DIRS = @("asx", "career", "pipeline", "workflows", "skills", "skills-for-your-ai", "web", "examples", "docs")
-$CODE_FILES = @("launch.pyw", "daily_jobs_mcp.py", "product.json", "requirements.lock", "requirements.txt", "LICENSE", "COMMERCIAL-LICENSE.md", "THIRD-PARTY-NOTICES.md", "README.md")
+$CODE_FILES = @("launch.pyw", "daily_jobs_mcp.py", "product.json", "requirements.lock", "requirements.txt", "LICENSE", "NOTICE", "TRADEMARKS.md", "THIRD-PARTY-NOTICES.md", "README.md")
 $SETUP_FILES = @("install.ps1", "wizard.ps1", "uninstall.ps1", $PyZipName, "python-LICENSE.txt")
 
 function Log([string]$m) { Add-Content -Path $Log -Value ("{0}  {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $m) -Encoding UTF8 }

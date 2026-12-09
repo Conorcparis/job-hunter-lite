@@ -1,4 +1,4 @@
-JOB HUNTER LITE  -  free for personal use
+JOB HUNTER LITE  -  free and open source
 ================================================================
 
 Your best job matches, ranked against your own master CV, with the reason for each score.
@@ -76,6 +76,5 @@ MORE
 
 ----------------------------------------------------------------
 Job Hunter Lite is made by Job Fair AI, part of HI AI Works.
-Copyright (c) 2026 HI AI Design. Free for personal, non-commercial use (app\LICENSE).
-Commercial use, sale or resale of any version needs a written licence and is subject to a 20% commission
-(app\COMMERCIAL-LICENSE.md).
+Copyright (c) 2026 Conor Corcoran (HI AI Design). Open source under the Apache License 2.0 (app\LICENSE, app\NOTICE).
+The names and logos are not licensed (app\TRADEMARKS.md).

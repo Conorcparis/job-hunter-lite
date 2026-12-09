@@ -8,7 +8,7 @@ first time (no approved profile yet), the daily digest after that. Server output
 - one server only: a lock file means a second click while it is starting does nothing, and a server that is busy (its
   port is open but it is slow to answer) is waited for, never doubled;
 - waits up to 3 minutes (antivirus scans can hold a first start), then says plainly what to do.
-Copyright (c) 2026 HI AI Design. Personal, non-commercial use: see LICENSE."""
+Copyright (c) 2026 Conor Corcoran (HI AI Design). Apache License 2.0: see LICENSE."""
 import json, os, socket, subprocess, sys, threading, time, urllib.request, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path

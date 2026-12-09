@@ -1,7 +1,7 @@
 """Create my Job Fair profile (owner 1 Dec 2026): Lite saves job-fair-profile.json on the person's click; nothing is sent.
 Checks the defaults (8 ticked, CVs and tracked jobs not), that only ticked items go in, that keys and notes never do, the
 versioned label the Job Fair sign-up page checks, and the screen. Run: python tests/test_jfprofile.py
-Copyright (c) 2026 HI AI Design. Personal, non-commercial use: see LICENSE."""
+Copyright (c) 2026 Conor Corcoran (HI AI Design). Apache License 2.0: see LICENSE."""
 import json, os, shutil, sys, tempfile
 from pathlib import Path
 

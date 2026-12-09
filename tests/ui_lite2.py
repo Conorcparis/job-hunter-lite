@@ -6,7 +6,7 @@ Lite 2.0.2: Choose your AI (six ways, the breadcrumb per way, Next and its hint,
 Fails on any error on the page. Used before every release (tools/release_gate.py).
 
   python tests/ui_lite2.py [--shots <folder>]
-Copyright (c) 2026 HI AI Design. Personal, non-commercial use: see LICENSE."""
+Copyright (c) 2026 Conor Corcoran (HI AI Design). Apache License 2.0: see LICENSE."""
 import argparse, json, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 

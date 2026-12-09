@@ -28,4 +28,4 @@ With no AI and no key, Lite still searches, scores every job with its free scree
 
 - Everything stays on your computer unless you switch on a source or an AI that sends it. See [Who sees your data](#help:data-who-sees).
 - Nothing runs by itself: a search starts when you press **Run now**.
-- Job Hunter Lite is free for personal use. Commercial use or resale needs a licence.
+- Job Hunter Lite is free and open source (Apache License 2.0).

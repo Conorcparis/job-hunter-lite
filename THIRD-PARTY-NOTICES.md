@@ -1,7 +1,7 @@
 # Third-party notices
 
-Job Hunter Lite is © 2026 HI AI Design, licensed for personal, non-commercial use (`LICENSE`,
-`COMMERCIAL-LICENSE.md`). It uses the open-source components and outside services
+Job Hunter Lite is © 2026 Conor Corcoran (HI AI Design), licensed under the Apache License 2.0 (`LICENSE`,
+`NOTICE`). It uses the open-source components and outside services
 below. Components are not modified and each remains under its own licence. Services are used under their own terms,
 which you accept with the provider when you use them (for example when you add your own key).
 

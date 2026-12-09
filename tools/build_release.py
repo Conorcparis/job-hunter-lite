@@ -10,7 +10,7 @@ usage:  python tools/build_release.py --python-zip <python.3.12.10.nupkg> [--out
 (NuGet package "python" 3.12.10, https://api.nuget.org/v3-flatcontainer/python/3.12.10/python.3.12.10.nupkg). It is not
 kept in git (14 MB); its SHA-256 must equal $PyZipSha in installer/setup/install.ps1 or nothing is built. uv.exe is no
 longer shipped (it was unsigned and fetched an unsigned Python at install time, which antivirus software flagged).
-Copyright (c) 2026 HI AI Design. Personal, non-commercial use: see LICENSE."""
+Copyright (c) 2026 Conor Corcoran (HI AI Design). Apache License 2.0: see LICENSE."""
 import argparse, hashlib, io, json, re, subprocess, sys, tarfile, zipfile
 
 PY_ZIP_NAME = "python-3.12.10-amd64.zip"
@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 APP_DIRS = ("asx", "career", "pipeline", "workflows", "skills", "skills-for-your-ai", "web", "examples", "docs")
 APP_FILES = ("launch.pyw", "daily_jobs_mcp.py", "product.json", "requirements.lock", "requirements.txt", "LICENSE",
-             "COMMERCIAL-LICENSE.md", "THIRD-PARTY-NOTICES.md", "README.md")
+             "NOTICE", "TRADEMARKS.md", "THIRD-PARTY-NOTICES.md", "README.md")
 NEVER = re.compile(r"(^|/)(\.env|\.as/|cv/|outputs/|digests/|inbox/[^.]|profile_draft\.json|__pycache__/)|\.pyc$|\.db$")
 # Generic patterns here; the owner's own names and paths go in .as/private_patterns.txt (one regex per line, never in git).
 _PRIVATE = ROOT / ".as" / "private_patterns.txt"
