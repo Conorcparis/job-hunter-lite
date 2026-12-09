@@ -1,11 +1,17 @@
 ---
 id: ref-whats-new
-title: What's new in 2.0 to 2.0.8
+title: What's new in 2.0 to 2.0.9
 shelf: ref
 order: 20
-summary: 2.0.8: the name is Job Hunter Lite everywhere, and how to create your Job Fair AI profile from it. 2.0.7: a Starting page at once, one copy running, Python included and signed. 2.0.6: installs on Intel Macs and macOS 13 too. 2.0.5: clear CV file names; Job Detail shows the job you opened. 2.0.4: your CV is written at once, then an AI recruiter review. 2.0.3: Create my CV on every job. 2.0.2: Choose your AI, step by step; several CVs; the best-results card; costs in your currency. 2.0.1: Job sites and setup steps.
-keywords: what's new, new, 2.0, 2.0.1, 2.0.2, 2.0.3, 2.0.4, 2.0.5, 2.0.6, 2.0.7, 2.0.8, version, changes, release notes, update, nouveautes
+summary: 2.0.9: open source under the Apache License 2.0. 2.0.8: the name is Job Hunter Lite everywhere, and how to create your Job Fair AI profile from it. 2.0.7: a Starting page at once, one copy running, Python included and signed. 2.0.6: installs on Intel Macs and macOS 13 too. 2.0.5: clear CV file names; Job Detail shows the job you opened. 2.0.4: your CV is written at once, then an AI recruiter review. 2.0.3: Create my CV on every job. 2.0.2: Choose your AI, step by step; several CVs; the best-results card; costs in your currency. 2.0.1: Job sites and setup steps.
+keywords: what's new, new, 2.0, 2.0.1, 2.0.2, 2.0.3, 2.0.4, 2.0.5, 2.0.6, 2.0.7, 2.0.8, 2.0.9, open source, apache, version, changes, release notes, update, nouveautes
 ---
+## 2.0.9
+
+- **Job Hunter Lite is now open source, under the Apache License 2.0.** Anyone may use it, change it and share it, for themselves or for a business. If you share it or a changed copy, keep the `LICENSE` and `NOTICE` files with it.
+- The names "Job Hunter Lite" and "Job Fair AI" and their logos are not part of the licence: a changed copy needs its own name (see `TRADEMARKS.md`).
+- Nothing else changes: same app, same features, and your data stays on your computer.
+
 ## 2.0.8
 
 - **One name everywhere: Job Hunter Lite**, by Job Fair AI. The app, its READ ME files, the help pages and the AI skills all use it, and the paid product is called the full version.
