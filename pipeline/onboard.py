@@ -250,11 +250,11 @@ def draft_profile(master_path, say=print):
     from asx.skill import run_skill
     full = docs.to_markdown(master_path); cv = cvmod.matching_text(full)
     db.set_state("cv_text", cv)
-    db.set_state("cv_source", {"path": str(Path(master_path).resolve()), "chars": len(full), "matching_chars": len(cv)})
+    db.set_state("cv_source", {"path": str(Path(master_path).resolve()), "chars": len(full), "matching_chars": len(cv), "rule": cvmod.MATCHING_RULE})
     prof, how = None, "rules"
     if call.ai_on():
         try:
-            prof = run_skill("cv_profile", inject.build_context(WF, extra_state={"cv_text": cv}, recent_decisions=0),
+            prof = run_skill("cv_profile", inject.build_context(WF, extra_state=cvmod.profile_state(full, cv), recent_decisions=0),
                              workflow=WF, step="build_profile", force=True); how = "ai"
         except call.BudgetExceeded: raise
         except Exception as e:                                    # noqa: BLE001  the rules draft still lets them carry on

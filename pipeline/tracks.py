@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from asx import call, db
 from asx.skill import run_skill
-from . import cvquote, filters, localscreen, rank, remote_boards, sources, verify
+from . import cvquote, filters, localscreen, rank, remote_boards, sources, verify, weighting
 
 WF = "daily_jobs"
 ONSITE = {"wttj": sources.wttj}
@@ -64,7 +64,9 @@ def run(cfg, name, profile, cv, jev_state, job_ctx, today=None):
     def screen(j):                                              # no Jev (no key or switched off): the free rules screen
         a = run_skill("jev_screen", {"state": jev_state(profile, j)}, workflow=WF, step=f"track_{name}") if jev_on \
             else localscreen.answers(profile, j, cv)
-        j["jev_answers"], j["jev"] = a, rank.jev_composite(a); return j
+        j["jev_answers"], j["jev"] = a, rank.jev_composite(a)
+        if not jev_on: j["screened_by"] = "free"
+        return j
     with ThreadPoolExecutor(8) as ex: jobs = sorted(ex.map(screen, jobs), key=lambda j: -j["jev"])
     jobs = [j for j in jobs if j["jev"] >= cfg["pipeline"]["jev_floor"]] or jobs[:3]
 
@@ -74,8 +76,7 @@ def run(cfg, name, profile, cv, jev_state, job_ctx, today=None):
             j["reason"] = cvquote.reason(j, cv, "Jev screen" if jev_on else "free screen"); j["gap"] = ""
             j["final"] = rank.final_score(j, cfg, today); return j
         j["struct"] = run_skill("job_struct", job_ctx({}, j), workflow=WF, step=f"track_{name}")
-        ctx = job_ctx({"cv_text": cv, "profile": profile, "must_haves": j["struct"]["must_haves"]}, j)
-        res = verify.verify_judgement(run_skill("judge", ctx, workflow=WF, step=f"track_{name}"), cv)
+        res = weighting.judge_job(run_skill, job_ctx, j, cv, profile, WF, f"track_{name}")
         j.update(judge=res, judge_adj=res["judge_adj"], reason=res["reason"], gap=res["gap"], unverified=res["unverified"])
         j["final"] = rank.final_score(j, cfg, today); return j
     top = jobs[: t.get("judge_n", 8)]

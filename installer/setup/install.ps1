@@ -29,21 +29,68 @@ $CODE_DIRS = @("asx", "career", "pipeline", "workflows", "skills", "skills-for-y
 $CODE_FILES = @("launch.pyw", "daily_jobs_mcp.py", "product.json", "requirements.lock", "requirements.txt", "LICENSE", "NOTICE", "TRADEMARKS.md", "THIRD-PARTY-NOTICES.md", "README.md")
 $SETUP_FILES = @("install.ps1", "wizard.ps1", "uninstall.ps1", $PyZipName, "python-LICENSE.txt")
 
-function Log([string]$m) { Add-Content -Path $Log -Value ("{0}  {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $m) -Encoding UTF8 }
-function Say([string]$m, [string]$color = "Gray") { Write-Host $m -ForegroundColor $color; Log $m }
-function Ok([string]$m) { Write-Host ("  [ok] " + $m) -ForegroundColor Green; Log ("[ok] " + $m) }
+# 2.0.10 (owner 9 Dec 2026: "log all errors, we need a way to catch all possible errors"). Setup stopped at step 4 on the
+# owner's PC with no reason: an error the script did not expect ended it before it could log one. Now:
+#  - writing the log can never stop setup (the setup window and antivirus read the file while it is written: retry, then go on)
+#  - the trap below turns ANY unexpected error into a [FAILED] line with the message, the script line and the call stack
+#  - the last line of a full run is "[done]": a log with neither [done] nor [FAILED] means something outside killed setup
+$script:StepNow = 0
+$script:Failing = $false
+function Write-LogText([string[]]$lines) {
+    $text = (($lines | ForEach-Object { "$_" }) -join "`r`n") + "`r`n"
+    for ($i = 0; $i -lt 30; $i++) {
+        try {
+            $fs = [System.IO.File]::Open($Log, [System.IO.FileMode]::Append, [System.IO.FileAccess]::Write, [System.IO.FileShare]::ReadWrite)
+            try { $b = [System.Text.Encoding]::UTF8.GetBytes($text); $fs.Write($b, 0, $b.Length) } finally { $fs.Dispose() }
+            return
+        } catch { Start-Sleep -Milliseconds 100 }
+    }
+}
+function Log([string]$m) { Write-LogText ("{0}  {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $m) }
+function Show([string]$m, [string]$color = "Gray") { try { Write-Host $m -ForegroundColor $color } catch {} }   # no console is not an error
+function Say([string]$m, [string]$color = "Gray") {
+    if ($m -match '^\[(\d)/7\]') { $script:StepNow = [int]$matches[1] }
+    Show $m $color; Log $m
+    # release checks only: JOBHUNTER_LITE_TEST_CRASH=4 throws at step 4 (an unexpected error); =kill4 ends the process at step 4
+    # with no chance to log (what an antivirus or a closed window does), to prove the setup window still explains it
+    if ($env:JOBHUNTER_LITE_TEST_CRASH -and $m -match '^\[\d/7\]') {
+        if ($env:JOBHUNTER_LITE_TEST_CRASH -eq "$script:StepNow") { throw ("test crash at step " + $script:StepNow) }
+        if ($env:JOBHUNTER_LITE_TEST_CRASH -eq ("kill" + $script:StepNow)) { [Environment]::Exit(3) }
+    }
+}
+function Ok([string]$m) { Show ("  [ok] " + $m) "Green"; Log ("[ok] " + $m) }
+function OneLine([string]$m) { return (($m -replace "[\r\n]+", " ") -replace "\|", "/").Trim() }   # the setup window reads "what | why | fix"
 
 function Fail([string]$what, [string]$why, [string]$fix) {
-    Write-Host ""
-    Write-Host ("  [!!] " + $what) -ForegroundColor Red
-    Write-Host ("       " + $why) -ForegroundColor Red
-    if ($fix) { Write-Host ("       What to do: " + $fix) -ForegroundColor Yellow }
+    if ($script:Failing) { exit 1 }
+    $script:Failing = $true
+    $what = OneLine $what; $why = OneLine $why; $fix = OneLine $fix
+    Show ""
+    Show ("  [!!] " + $what) "Red"
+    Show ("       " + $why) "Red"
+    if ($fix) { Show ("       What to do: " + $fix) "Yellow" }
     Log ("[FAILED] $what | $why | $fix")
     try { Copy-Item $Log (Join-Path $Source "setup-log.txt") -Force } catch {}
-    Write-Host ""
-    Write-Host ("  A log was saved to: " + (Join-Path $Source "setup-log.txt")) -ForegroundColor Yellow
-    Write-Host "  If you need help, email that file to contact@job-fairai.com" -ForegroundColor Yellow
+    Show ""
+    Show ("  A log was saved to: " + (Join-Path $Source "setup-log.txt")) "Yellow"
+    Show "  If you need help, email that file to contact@job-fairai.com" "Yellow"
     exit 1
+}
+
+# Every error nothing else caught lands here: its details go into the log, then the plain [FAILED] line the window shows.
+trap {
+    $e = $_
+    if ($script:Failing) { exit 1 }
+    try {
+        $at = if ($e.InvocationInfo -and $e.InvocationInfo.ScriptLineNumber) { "line " + $e.InvocationInfo.ScriptLineNumber + ": " + (OneLine $e.InvocationInfo.Line) } else { "unknown line" }
+        Log ("[error] " + $e.Exception.GetType().FullName + ": " + (OneLine $e.Exception.Message))
+        Log ("[error] at " + $at)
+        if ($e.ScriptStackTrace) { Log ("[error] stack: " + (OneLine ($e.ScriptStackTrace -replace "`r?`n", " <- "))) }
+        $inner = $e.Exception.InnerException
+        while ($inner) { Log ("[error] caused by " + $inner.GetType().FullName + ": " + (OneLine $inner.Message)); $inner = $inner.InnerException }
+    } catch {}
+    $stepName = if ($script:StepNow -gt 0) { "step " + $script:StepNow + " of 7" } else { "the start" }
+    Fail ("Setup hit an unexpected problem at " + $stepName + ".") $e.Exception.Message "Click Try again: setup carries on where it stopped. If it happens again, click Copy details and email them to contact@job-fairai.com"
 }
 
 function Run([string]$exe, [string[]]$argv, [string]$what) {
@@ -53,7 +100,7 @@ function Run([string]$exe, [string[]]$argv, [string]$what) {
     $out = & $exe @argv 2>&1 | ForEach-Object { "$_" }
     $code = $LASTEXITCODE
     $ErrorActionPreference = $old
-    if ($out) { Add-Content -Path $Log -Value $out -Encoding UTF8 }
+    if ($out) { Write-LogText $out }
     if ($code -ne 0) { throw ("{0} failed (exit {1}): {2}" -f $what, $code, (($out | Select-Object -Last 4) -join " / ")) }
     return $out
 }
@@ -65,17 +112,18 @@ function Reachable([string]$url) {
 
 function Read-Marker { if (Test-Path $MarkerFile) { try { return Get-Content $MarkerFile -Raw | ConvertFrom-Json } catch {} } return $null }
 
-Set-Content -Path $Log -Value ("Job Hunter Lite setup log, " + (Get-Date)) -Encoding UTF8
+for ($i = 0; $i -lt 30; $i++) { try { Set-Content -Path $Log -Value ("Job Hunter Lite setup log, " + (Get-Date)) -Encoding UTF8 -ErrorAction Stop; break } catch { Start-Sleep -Milliseconds 100 } }
 $product = $null
 try { $product = Get-Content (Join-Path $Source "app\product.json") -Raw | ConvertFrom-Json } catch {}
 $fromInstall = ((Resolve-Path $Source).Path.TrimEnd("\") -eq $JH)
 if ($fromInstall) { try { $product = Get-Content (Join-Path $App "product.json") -Raw | ConvertFrom-Json } catch {} }
 $ver = if ($product) { $product.version } else { "?" }
 
-Write-Host ""
-Write-Host ("  Job Hunter Lite " + $ver + " - setup and start") -ForegroundColor Cyan
-Write-Host "  ------------------------------------------" -ForegroundColor Cyan
+Show ""
+Show ("  Job Hunter Lite " + $ver + " - setup and start") "Cyan"
+Show "  ------------------------------------------" "Cyan"
 Log ("source=" + $Source + " install=" + $JH)
+try { Log ("version=" + $ver + " windows=" + [Environment]::OSVersion.Version + " powershell=" + $PSVersionTable.PSVersion + " pid=" + $PID + " culture=" + (Get-Culture).Name) } catch {}
 
 # ---------------------------------------------------------------- 1. this computer
 Say "[1/7] Checking this computer"
@@ -227,11 +275,13 @@ if (-not $NoShortcuts) {
     } catch { Say ("  [--] shortcuts could not be created (" + $_.Exception.Message + "). Start Job Hunter Lite with this launcher instead.") "Yellow" }
 }
 
-try { Copy-Item $Log (Join-Path $JH "setup-log.txt") -Force } catch {}
-Write-Host ""
-Write-Host "  Job Hunter Lite is ready." -ForegroundColor Green
+Show ""
+Show "  Job Hunter Lite is ready." "Green"
 if (-not $NoLaunch) {
-    Write-Host "  Opening it in your browser... Next time, use the 'Job Hunter Lite' icon on your desktop." -ForegroundColor Green
-    Start-Process -FilePath $Pyw -ArgumentList "-s `"$App\launch.pyw`"" -WorkingDirectory $App
+    Show "  Opening it in your browser... Next time, use the 'Job Hunter Lite' icon on your desktop." "Green"
+    try { Start-Process -FilePath $Pyw -ArgumentList "-s `"$App\launch.pyw`"" -WorkingDirectory $App }
+    catch { Fail "Job Hunter Lite is installed but could not be opened." $_.Exception.Message "Double-click the Job Hunter Lite icon on your desktop. If an antivirus blocked it, allow the JobHunterLite folder." }
 }
+Log "[done] setup finished"
+try { Copy-Item $Log (Join-Path $JH "setup-log.txt") -Force } catch {}
 exit 0

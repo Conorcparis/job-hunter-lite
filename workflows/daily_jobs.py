@@ -10,7 +10,7 @@ from asx import init as asx_init
 from asx.call import CAREER, BudgetExceeded, CallError
 from asx.skill import run_skill, refresh_staleness
 from asx.validate import validate_output
-from pipeline import checks, cleanup, digest, filters, rank, sources, tracks, verify
+from pipeline import checks, cleanup, digest, filters, rank, sources, tracks, verify, weighting, wiki
 from pipeline import cv as cvmod
 
 WF = "daily_jobs"
@@ -231,8 +231,7 @@ def judge(cfg, profile, cv_text, today, only=None):
     def one(r):
         k, _, j = r
         def go():
-            ctx = job_ctx({"cv_text": cv_text, "profile": profile, "must_haves": j["struct"]["must_haves"]}, j)
-            res = verify.verify_judgement(run_skill("judge", ctx, workflow=WF, step="judge"), cv_text)
+            res = weighting.judge_job(run_skill, job_ctx, j, cv_text, profile, WF, "judge")
             j.update(judge=res, judge_adj=res["judge_adj"], reason=res["reason"], gap=res["gap"], unverified=res["unverified"])
             j["final"] = rank.final_score(j, cfg, date.fromisoformat(today)); _save(k, "scored", j)
         _guard(go, k, "judge")
@@ -439,8 +438,8 @@ def cmd_upload_cv(a):
 
 def cmd_build_profile(a):
     full = _read_cv(a.cv); cv = cvmod.matching_text(full)
-    db.set_state("cv_text", cv); db.set_state("cv_source", {"path": str(Path(a.cv).resolve()), "chars": len(full), "matching_chars": len(cv)})
-    ctx = inject.build_context(WF, extra_state={"cv_text": cv}, recent_decisions=0)
+    db.set_state("cv_text", cv); db.set_state("cv_source", {"path": str(Path(a.cv).resolve()), "chars": len(full), "matching_chars": len(cv), "rule": cvmod.MATCHING_RULE})
+    ctx = inject.build_context(WF, extra_state=cvmod.profile_state(full, cv), recent_decisions=0)
     prof = run_skill("cv_profile", ctx, workflow=WF, step="build_profile", force=True)
     PROFILE_DRAFT.write_text(json.dumps(prof, indent=2, ensure_ascii=False), encoding="utf-8"); db.set_state("profile_approved", False)
     print(f"Wrote {PROFILE_DRAFT}. Check it against your CV, fix anything wrong, then run: approve-profile")
@@ -464,7 +463,7 @@ def cmd_run(a):
     rs = db.get_state("daily_jobs_run") or {}
     stale = refresh_staleness()          # always hash specs first; a changed spec invalidates today's progress
     if a.force or rs.get("date") != today or stale: rs = {"date": today, "done": []}
-    profile, cv = db.get_state("profile"), db.get_state("cv_text")
+    profile, cv = db.get_state("profile"), cvmod.refresh_rule(db, _read_cv)
     fns = {"preflight": lambda: preflight(cfg, a.ack_errors, today), "collect": lambda: collect(cfg, today),
            "hard_filter": lambda: hard_filter(cfg), "enrich": lambda: enrich(cfg),
            "jev_screen": lambda: jev_screen(cfg, profile), "structure": lambda: structure(cfg, profile),

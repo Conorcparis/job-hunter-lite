@@ -153,6 +153,46 @@ try {
     $script:current = 0
     $script:failWhat = ""; $script:failWhy = ""; $script:failFix = ""
     $script:allText = New-Object System.Text.StringBuilder
+    # 2.0.10 (owner 9 Dec 2026: "log all errors"): the installer's own error output, its exit code, and this window's errors
+    # all reach the setup log, "Copy details" and setup-report.txt, so no failure is ever reported without its reason.
+    $script:errTask = $null; $script:exitCode = $null; $script:errText = ""
+    $WizErr = Join-Path $env:TEMP "JobHunterLite-wizard-error.txt"
+
+    function OneLine([string]$m) { return (($m -replace "[\r\n]+", " ") -replace "\|", "/").Trim() }
+    function Add-LogLine([string]$m) {
+        for ($i = 0; $i -lt 20; $i++) {
+            try {
+                $fs = [System.IO.File]::Open($Log, [System.IO.FileMode]::Append, [System.IO.FileAccess]::Write, [System.IO.FileShare]::ReadWrite)
+                try { $b = [System.Text.Encoding]::UTF8.GetBytes(("{0}  {1}`r`n" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $m)); $fs.Write($b, 0, $b.Length) } finally { $fs.Dispose() }
+                return
+            } catch { Start-Sleep -Milliseconds 50 }
+        }
+    }
+    function Write-WizardError([string]$where, $err) {
+        $msg = "{0}  {1}: {2}`r`n{3}`r`n" -f (Get-Date), $where, $err.Exception.Message, $err.ScriptStackTrace
+        try { Add-Content -Path $WizErr -Value $msg -Encoding UTF8 } catch {}
+        Add-LogLine ("[wizard error] " + $where + ": " + (OneLine $err.Exception.Message))
+    }
+    function Read-Whole([string]$path) {
+        if (-not (Test-Path $path)) { return "" }
+        try {
+            $fs = [System.IO.File]::Open($path, "Open", "Read", "ReadWrite")
+            try { $sr = New-Object System.IO.StreamReader($fs, [System.Text.Encoding]::UTF8); return $sr.ReadToEnd() } finally { $fs.Dispose() }
+        } catch { return ("(could not read " + $path + ": " + $_.Exception.Message + ")") }
+    }
+    function Get-Report {
+        $sb = New-Object System.Text.StringBuilder
+        [void]$sb.AppendLine("Job Hunter Lite setup problem")
+        [void]$sb.AppendLine($script:failWhat); [void]$sb.AppendLine($script:failWhy); [void]$sb.AppendLine($script:failFix)
+        [void]$sb.AppendLine("")
+        $stepTxt = if ($script:current -gt 0) { [string]$script:current + " (" + $StepTitles[$script:current - 1] + ")" } else { "none" }
+        try { [void]$sb.AppendLine(("Version {0}, Windows {1}, PowerShell {2}, exit code {3}, last step {4}" -f $version, [Environment]::OSVersion.Version, $PSVersionTable.PSVersion, $script:exitCode, $stepTxt)) } catch {}
+        [void]$sb.AppendLine(""); [void]$sb.AppendLine("--- setup log ---"); [void]$sb.AppendLine((Read-Whole $Log))
+        if ($script:errText) { [void]$sb.AppendLine("--- error output ---"); [void]$sb.AppendLine($script:errText) }
+        $we = Read-Whole $WizErr
+        if ($we) { [void]$sb.AppendLine("--- setup window errors ---"); [void]$sb.AppendLine($we) }
+        return $sb.ToString()
+    }
 
     function Refresh-Steps {
         $done = 0
@@ -242,10 +282,16 @@ try {
 
     function Finish-Failed {
         if (-not $script:failWhat) {
+            # the installer ended without telling us why: it was stopped from outside, or it crashed before its own error handler
+            $stepTxt = if ($script:current -gt 0) { " during step " + $script:current + " (" + $StepTitles[$script:current - 1] + ")" } else { "" }
+            $first = if ($script:errText) { " Error: " + (OneLine ($script:errText -split "`r?`n" | Where-Object { $_.Trim() } | Select-Object -First 1)) } else { "" }
             $script:failWhat = "Setup stopped unexpectedly."
-            $script:failWhy = "The setup program ended before it finished."
-            $script:failFix = "Click Try again. If it happens again, click Copy details and email them to contact@job-fairai.com"
+            $script:failWhy = "The setup program closed" + $stepTxt + " before it finished (exit code " + $script:exitCode + ")." + $first + " Antivirus software can stop it like this."
+            $script:failFix = "Click Try again: setup carries on where it stopped. If it happens again, click Copy details and email them to contact@job-fairai.com"
+            Add-LogLine ("[wizard] the installer ended with exit code " + $script:exitCode + $stepTxt + " without logging a reason")
         }
+        if ($script:errText) { foreach ($l in ($script:errText -split "`r?`n" | Where-Object { $_.Trim() } | Select-Object -First 20)) { Add-LogLine ("[stderr] " + $l) } }
+        try { [System.IO.File]::WriteAllText((Join-Path $Source "setup-report.txt"), (Get-Report), [System.Text.Encoding]::UTF8) } catch {}
         $lblResTitle.Text = "Setup stopped"; $lblResTitle.ForeColor = $red
         $lblResBody.Text = $script:failWhat + "`r`n`r`n" + $script:failWhy
         $lblResFix.Text = $(if ($script:failFix) { "What to do:  " + $script:failFix } else { "" })
@@ -255,6 +301,7 @@ try {
     function Start-Install {
         for ($i = 0; $i -lt 7; $i++) { $script:stepState[$i] = "pending" }
         $script:current = 0; $script:pos = 0; $script:failWhat = ""; $script:failWhy = ""; $script:failFix = ""
+        $script:errTask = $null; $script:exitCode = $null; $script:errText = ""
         $script:allText.Clear() | Out-Null; $txtLog.Clear()
         $lblDetail.Text = "Starting..."; $lblDetail.ForeColor = $white
         Remove-Item $Log -Force -ErrorAction SilentlyContinue
@@ -262,29 +309,53 @@ try {
         $psi.FileName = $PsExe
         $psi.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$InstallScript`" -Source `"$Source`""
         $psi.UseShellExecute = $false; $psi.CreateNoWindow = $true
+        $psi.RedirectStandardError = $true          # errors PowerShell itself prints (a script that cannot even start) are kept
         $script:t0 = Get-Date
         Refresh-Steps
         Show-State "running"
-        $script:proc = [System.Diagnostics.Process]::Start($psi)
+        try {
+            $script:proc = [System.Diagnostics.Process]::Start($psi)
+            $script:errTask = $script:proc.StandardError.ReadToEndAsync()   # read in the background: a full pipe never blocks setup
+        } catch {
+            Write-WizardError "starting the installer" $_
+            $script:failWhat = "Setup could not start."
+            $script:failWhy = OneLine $_.Exception.Message
+            $script:failFix = "An antivirus may be blocking PowerShell: allow this folder, then start again. If it happens again, click Copy details and email them to contact@job-fairai.com"
+            Finish-Failed; return
+        }
         $timer.Start()
     }
 
     $timer = New-Object System.Windows.Forms.Timer
     $timer.Interval = 400
     $timer.Add_Tick({
-        Read-Log
-        Refresh-Steps
-        $el = (Get-Date) - $script:t0
-        $lblElapsed.Text = "Time so far: " + $el.ToString("m\:ss") + "   -   usually 5 to 10 minutes in total the first time."
-        if ($script:proc -and $script:proc.HasExited) {
-            $timer.Stop()
-            Start-Sleep -Milliseconds 300
+        try {
             Read-Log
-            if ($script:proc.ExitCode -eq 0) {
-                for ($i = 0; $i -lt 7; $i++) { $script:stepState[$i] = "done" }
-                Refresh-Steps
-                Finish-Done
-            } else { Refresh-Steps; Finish-Failed }
+            Refresh-Steps
+            $el = (Get-Date) - $script:t0
+            $lblElapsed.Text = "Time so far: " + $el.ToString("m\:ss") + "   -   usually 5 to 10 minutes in total the first time."
+            if ($script:proc -and $script:proc.HasExited) {
+                $timer.Stop()
+                Start-Sleep -Milliseconds 300
+                Read-Log
+                $script:exitCode = $script:proc.ExitCode
+                try { if ($script:errTask -and $script:errTask.Wait(2000)) { $script:errText = $script:errTask.Result } } catch {}
+                if ($script:exitCode -eq 0) {
+                    for ($i = 0; $i -lt 7; $i++) { $script:stepState[$i] = "done" }
+                    Refresh-Steps
+                    Finish-Done
+                } else { Refresh-Steps; Finish-Failed }
+            }
+        } catch {
+            $timer.Stop()
+            Write-WizardError "setup window" $_
+            if (-not $script:failWhat) {
+                $script:failWhat = "The setup window hit a problem."
+                $script:failWhy = OneLine $_.Exception.Message
+                $script:failFix = "Close this window and start again. If it happens again, click Copy details and email them to contact@job-fairai.com"
+            }
+            try { Stop-Child } catch {}
+            try { Finish-Failed } catch {}
         }
     })
 
@@ -292,11 +363,11 @@ try {
         if ($chkDetails.Checked) { $form.ClientSize = New-Object System.Drawing.Size(620, 610); $txtLog.Visible = $true }
         else { $txtLog.Visible = $false; $form.ClientSize = New-Object System.Drawing.Size(620, 470) }
     })
-    $btnA.Add_Click({ if ($script:state -eq "welcome" -or $script:state -eq "failed") { Start-Install } })
+    $btnA.Add_Click({ try { if ($script:state -eq "welcome" -or $script:state -eq "failed") { Start-Install } } catch { Write-WizardError "Install button" $_ } })
     $btnB.Add_Click({ $form.Close() })
     $btnC.Add_Click({
-        $t = "Job Hunter Lite setup problem`r`n" + $script:failWhat + "`r`n" + $script:failWhy + "`r`n" + $script:failFix + "`r`n`r`n" + $script:allText.ToString()
-        try { [System.Windows.Forms.Clipboard]::SetText($t); $btnC.Text = "Copied" } catch {}
+        $t = Get-Report      # the WHOLE setup log, the error output and this window's errors, not only the lines shown here
+        try { [System.Windows.Forms.Clipboard]::SetText($t); $btnC.Text = "Copied" } catch { Write-WizardError "Copy details" $_ }
     })
     $form.Add_FormClosing({
         param($sender, $e)

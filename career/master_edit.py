@@ -87,6 +87,6 @@ def use_for_daily_matching() -> dict:
     from pipeline import cv as cvmod
     p = M.latest_path(); full = p.read_text(encoding="utf-8"); cv = cvmod.matching_text(full)
     db.set_state("cv_text", cv)
-    db.set_state("cv_source", {"path": str(p.resolve()), "chars": len(full), "matching_chars": len(cv)})
+    db.set_state("cv_source", {"path": str(p.resolve()), "chars": len(full), "matching_chars": len(cv), "rule": cvmod.MATCHING_RULE})
     db.log_decision("daily_jobs", f"cv_text rebuilt from {p.name} (Master CV box)")
     return {"file": p.name, "matching_chars": len(cv)}

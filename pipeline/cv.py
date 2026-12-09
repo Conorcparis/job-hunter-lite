@@ -81,10 +81,35 @@ def template_part_b(cv):
 
 
 def matching_text(cv):
+    """What 'your CV' is for every score. Lite 2.1 (9 Dec 2026): never cut. A fact-card master (Master CV v2.0) and a multi-section
+    master (EN + FR + addenda) give ALL their evidence (pipeline/wiki.py leaves out rules, notes and open questions). Until 2.0.10
+    a multi-section master was cut at "# SECTION 2", which kept 17% of the owner's master."""
     tpl = template_part_b(cv)
     if tpl is not None: return tpl
-    m = re.search(r"^# SECTION 2\b", cv, re.M)
-    if not m: return cv                                       # plain single CV: use as-is
-    head = cv[:m.start()]
-    head = "\n".join(l for l in head.splitlines() if not l.startswith(">"))   # drop usage/tailoring notes
-    return re.sub(r"\n{3,}", "\n\n", head).strip()
+    from pipeline import wiki
+    if wiki.is_cards(cv) or re.search(r"^# SECTION 2\b", cv, re.M):
+        return wiki.evidence_text(cv)
+    return cv                                                 # plain single CV: use as-is
+
+
+MATCHING_RULE = "2.1"          # bump when matching_text changes what it keeps: stored texts are rebuilt once from the same file
+
+
+def refresh_rule(db, read):
+    """The stored matching text, rebuilt from the SAME file when it was made by an older rule (Lite 2.0.x cut a master at
+    "# SECTION 2"). The master is never switched here: a newer master is still used only when the person asks (Master CV box)."""
+    from pathlib import Path as _P
+    src, cv = db.get_state("cv_source") or {}, db.get_state("cv_text")
+    if not cv or src.get("rule") == MATCHING_RULE or not src.get("path") or not _P(src["path"]).exists(): return cv
+    full = read(src["path"]); new = matching_text(full)
+    db.set_state("cv_text", new); db.set_state("cv_source", dict(src, chars=len(full), matching_chars=len(new), rule=MATCHING_RULE))
+    db.log_decision("daily_jobs", f"cv_text rebuilt by matching rule {MATCHING_RULE}: {len(cv)} -> {len(new)} characters")
+    print(f"  Your CV is now read whole: {len(cv):,} -> {len(new):,} characters of evidence (matching rule {MATCHING_RULE}).")
+    return new
+
+
+def profile_state(full, cv):
+    """What cv_profile reads: the evidence, and the person's own target tracks when the master lists them (TRACK INDEX)."""
+    from pipeline import wiki
+    tracks = wiki.target_tracks(full)
+    return {"cv_text": cv, **({"target_tracks": tracks} if tracks else {})}

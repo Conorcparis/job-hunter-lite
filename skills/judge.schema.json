@@ -1,5 +1,6 @@
-{"type":"object","required":["overall_score","requirements","reason","gap"],
+{"type":"object","required":["overall_score","requirements","reason","gap","function_fit"],
  "properties":{"overall_score":{"type":"number","minimum":0,"maximum":10},
+ "function_fit":{"type":"string","enum":["same","adjacent","different"]},
  "requirements":{"type":"array","items":{"type":"object","required":["requirement","verdict","evidence_quote"],
   "properties":{"requirement":{"type":"string"},"verdict":{"type":"string","enum":["met","partial","missing"]},"evidence_quote":{"type":"string"}}}},
  "reason":{"type":"string"},"gap":{"type":"string"}}}

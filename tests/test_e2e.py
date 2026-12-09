@@ -57,7 +57,7 @@ def fake_post(url, headers, payload, timeout):
         if CHAT["judge"] == 1 and not CHAT["rate_limited"]: CHAT["rate_limited"] = True; return 429, {"error": "slow down"}
         fake = "Growth Marketing" in user                               # fabricated quote -> must be flagged
         q = "Managed a 10M euro budget" if fake else "Led B2B SaaS product marketing at Fintechco for 4 years"
-        out = {"overall_score": 9, "reason": "Strong B2B SaaS fit.", "gap": "none", "requirements": [
+        out = {"overall_score": 9, "function_fit": "same", "reason": "Strong B2B SaaS fit.", "gap": "none", "requirements": [
             {"requirement": "B2B SaaS marketing", "verdict": "met", "evidence_quote": q},
             {"requirement": "French and English", "verdict": "met", "evidence_quote": "Fluent French and English"}]}
     return 200, {"choices": [{"message": {"content": json.dumps(out)}}], "usage": {"prompt_tokens": 800, "completion_tokens": 200, "cost": 0.001}}
