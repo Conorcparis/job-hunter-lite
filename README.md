@@ -1,6 +1,20 @@
 # Job Hunter Lite
 
-**Free download: [job-fairai.com/job-hunter-lite](https://job-fairai.com/job-hunter-lite)** (Windows, Mac and Linux)
+## Download
+
+- **[Download for Windows](https://github.com/Conorcparis/job-hunter-lite/releases/download/v2.1.0-download/JobHunterLite-2.1.0-windows.zip)** (.zip, 15 MB)
+- **[Download for Mac and Linux](https://github.com/Conorcparis/job-hunter-lite/releases/download/v2.1.0-download/JobHunterLite-2.1.0-mac-linux.tar.gz)** (.tar.gz, 0.5 MB)
+
+Free. No email, no account.
+
+**Start it:**
+
+- **Windows:** right-click the download > Extract All, open the folder, then double-click **Start Job Hunter Lite.bat**.
+  Windows may warn that the launcher is not code-signed: More info > Run anyway.
+- **Mac:** double-click the download to unpack it, then double-click **Install Job Hunter Lite.command**.
+- **Linux:** unpack it, then run `./install.sh` in the `job-hunter-lite` folder.
+
+You need about 2.5 GB free while installing. The first start takes 5 to 10 minutes: it downloads the rest of what it needs.
 
 **Watch the video: [Job Hunter Lite on YouTube](https://www.youtube.com/watch?v=5ZC7AWcLv9Y)**
 
@@ -48,8 +62,7 @@ details, until you both agree to a Parle. The file format is `job-hunter-lite/pr
 
 ## Install
 
-Download from the one official page, [job-fairai.com/job-hunter-lite](https://job-fairai.com/job-hunter-lite). Every
-download is tested on Windows, macOS (Apple and Intel) and Linux before it is published.
+Get the file for your computer from [Download](#download) at the top of this page.
 
 **Windows 10/11 (easiest):** download `JobHunterLite-<version>-windows.zip`, right-click > Extract All, open the folder and
 double-click **Start Job Hunter Lite.bat**. A setup window installs everything into `%LOCALAPPDATA%\JobHunterLite` (Python
@@ -84,8 +97,8 @@ Apache-2.0) on your own computer. Firecrawl is optional (`FIRECRAWL_URL` or `FIR
 
 **Building the downloads:** `python tools/build_release.py --python-zip <python.3.12.10.nupkg from nuget.org>`
 writes both files and their `.sha256` to `dist/`, from committed files only (it refuses to ship `.env`, databases, CVs or
-anything that looks like personal data). They are published only on job-fairai.com (one official source; older links
-forward to the current version).
+anything that looks like personal data). They are published on this repo's
+[Releases page](https://github.com/Conorcparis/job-hunter-lite/releases).
 
 ## First run
 
